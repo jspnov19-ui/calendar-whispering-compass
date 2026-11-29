@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Use FullCalendar for month, week, day and agenda rendering and RRule for recurrence to preserve established calendar behavior.
+- Keep private calendar reads under the authenticated calendar route and save changes atomically through the existing calendar RPC; the public home offers a local sample calendar only.
+- Keep AI proposals separate from committed events and calculate inverse changes before saves so undo uses the same persistence path.

@@ -25,7 +25,7 @@ export function applyChanges(events: CalendarEvent[], changes: Change[]) {
   return [...result.values()];
 }
 export function inverseChanges(events: CalendarEvent[], changes: Change[]): Change[] {
-  return [...changes].reverse().flatMap(change => {
+  return [...changes].reverse().flatMap<Change>(change => {
     const prior = events.find(e => e.id === change.id);
     if (change.action === 'create') return [{ action: 'delete' as const, id: change.id }];
     return prior ? [{ ...prior, action: change.action === 'delete' ? 'create' as const : 'update' as const }] : [];
