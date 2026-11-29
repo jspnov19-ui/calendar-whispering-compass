@@ -2,7 +2,9 @@ import { z } from 'zod';
 import { RRule } from 'rrule';
 import { addDays, addHours, startOfWeek } from 'date-fns';
 
-export const categories = ['Work', 'Personal', 'Health', 'Focus'] as const;
+export const categories = ['School', 'Personal', 'Clubs', 'Other'] as const;
+const legacyCategoryNames: Record<string, typeof categories[number]> = { Work: 'School', Health: 'Clubs', Focus: 'Other' };
+export const normalizeCategory = (category: string): string => legacyCategoryNames[category] ?? category;
 export const eventSchema = z.object({
   id: z.string().uuid(), title: z.string().trim().min(1).max(200),
   starts_at: z.string().datetime({ offset: true }), ends_at: z.string().datetime({ offset: true }),
@@ -61,11 +63,11 @@ export function expandRecurrence(event: CalendarEvent, mode: RepeatMode, weekday
 }
 
 const starter: [string, number, number, number, typeof categories[number], string][] = [
- ['Morning focus',0,9,1.5,'Focus',''],['Weekly team sync',0,11,1,'Work','Google Meet'],['Lunch with Sarah',0,13,1,'Personal','Little Collins'],['Product planning',0,15,1.5,'Work','Studio'],
- ['Deep work',1,9,2,'Focus',''],['Design review',1,12,1,'Work','Google Meet'],['Strength training',1,16,1,'Health',''],
- ['Morning focus',2,9,1.5,'Focus',''],['Coffee with Alex',2,11,1,'Personal',''],['Website exploration',2,14,2,'Work',''],
- ['Deep work',3,9,2,'Focus',''],['Project check-in',3,12,1,'Work','Google Meet'],['Evening run',3,16,1,'Health',''],
- ['Morning focus',4,9,1.5,'Focus',''],['Weekly wrap-up',4,12,1,'Work',''],['Dinner with friends',4,17,1.5,'Personal',''],
+ ['Morning focus',0,9,1.5,'Other',''],['Weekly team sync',0,11,1,'School','Google Meet'],['Lunch with Sarah',0,13,1,'Personal','Little Collins'],['Product planning',0,15,1.5,'School','Studio'],
+ ['Deep work',1,9,2,'Other',''],['Design review',1,12,1,'School','Google Meet'],['Strength training',1,16,1,'Clubs',''],
+ ['Morning focus',2,9,1.5,'Other',''],['Coffee with Alex',2,11,1,'Personal',''],['Website exploration',2,14,2,'School',''],
+ ['Deep work',3,9,2,'Other',''],['Project check-in',3,12,1,'School','Google Meet'],['Evening run',3,16,1,'Clubs',''],
+ ['Morning focus',4,9,1.5,'Other',''],['Weekly wrap-up',4,12,1,'School',''],['Dinner with friends',4,17,1.5,'Personal',''],
 ];
 export function demoEvents(now: Date): CalendarEvent[] {
   const monday = startOfWeek(now, { weekStartsOn: 1 });
