@@ -9,7 +9,7 @@ export const loadCalendar = createServerFn({ method: 'GET' }).middleware([requir
   for (let from = 0; from < 10000; from += 500) {
     const { data, error } = await context.supabase.from('events').select('id,title,starts_at,ends_at,all_day,category,location,notes,series_id,recurrence_rule').eq('user_id', context.userId).order('starts_at').order('id').range(from, from + 499);
     if (error) throw new Error('Your calendar could not be loaded. Please try again.');
-    events.push(...z.array(eventSchema).parse((data ?? []).map(event => ({ ...event, category: normalizeCategory(event.category) })));
+    events.push(...z.array(eventSchema).parse((data ?? []).map(event => ({ ...event, category: normalizeCategory(event.category) }))));
     if ((data?.length ?? 0) < 500) break;
     if (from === 9500) throw new Error('Your calendar is too large to load all at once.');
   }
