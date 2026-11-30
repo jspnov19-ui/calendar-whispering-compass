@@ -61,25 +61,40 @@ export type Database = {
           auto_apply: boolean
           default_view: string
           display_name: string
+          focus_categories: string[]
           hidden_categories: string[]
           id: string
           theme: string
+          timezone: string
+          work_days: number[]
+          work_end: string
+          work_start: string
         }
         Insert: {
           auto_apply?: boolean
           default_view?: string
           display_name?: string
+          focus_categories?: string[]
           hidden_categories?: string[]
           id: string
           theme?: string
+          timezone?: string
+          work_days?: number[]
+          work_end?: string
+          work_start?: string
         }
         Update: {
           auto_apply?: boolean
           default_view?: string
           display_name?: string
+          focus_categories?: string[]
           hidden_categories?: string[]
           id?: string
           theme?: string
+          timezone?: string
+          work_days?: number[]
+          work_end?: string
+          work_start?: string
         }
         Relationships: []
       }

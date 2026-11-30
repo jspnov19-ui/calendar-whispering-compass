@@ -32,3 +32,5 @@ use the editor.
 - Use FullCalendar for month, week, day and agenda rendering and RRule for recurrence to preserve established calendar behavior.
 - Keep private calendar reads under the authenticated calendar route and save changes atomically through the existing calendar RPC; the public home offers a local sample calendar only.
 - Keep AI proposals separate from committed events and calculate inverse changes before saves so undo uses the same persistence path.
+- Validate scheduling preferences with the shared schema, load them from the authenticated profile for every AI request, and resolve local dates in the saved IANA zone so device changes cannot silently override saved settings.
+- Edit settings in an isolated draft and update workspace preferences only after a successful save so cancellation and failed saves leave committed preferences intact.
