@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { RRule } from 'rrule';
 import { addDays, addHours, startOfWeek } from 'date-fns';
 
-export const categories = ['School', 'Personal', 'Clubs', 'Other'] as const;
+export const categories = ['School', 'Personal', 'Clubs', 'Other', 'Homework'] as const;
 const legacyCategoryNames: Record<string, typeof categories[number]> = { Work: 'School', Health: 'Clubs', Focus: 'Other' };
 export const normalizeCategory = (category: string): string => legacyCategoryNames[category] ?? category;
 export const eventSchema = z.object({
